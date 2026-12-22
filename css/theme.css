@@ -1,0 +1,36 @@
+/* ============================================================
+   THEME: Material 3 color roles. Edit these to re-color the deck.
+   Generate a palette at https://m3.material.io/theme-builder
+   (or with matugen) and paste the values here.
+   Press "t" while presenting to switch between dark and light.
+   ============================================================ */
+
+/* Dark (default) */
+:root {
+  --primary: #a8c8ff;
+  --primary-container: #254777;
+  --on-primary-container: #d6e3ff;
+  --secondary-container: #3b4858;
+  --tertiary-container: #523f5d;
+  --surface: #111318;
+  --surface-container: #1d2024;
+  --surface-container-high: #282a2f;
+  --on-surface: #e2e2e9;
+  --on-surface-variant: #c4c6d0;
+  --outline-variant: #44474e;
+}
+
+/* Light */
+:root[data-theme="light"] {
+  --primary: #415f91;
+  --primary-container: #d6e3ff;
+  --on-primary-container: #001b3e;
+  --secondary-container: #dbe2f9;
+  --tertiary-container: #fbd7fc;
+  --surface: #f9f9ff;
+  --surface-container: #ededf4;
+  --surface-container-high: #e7e8ee;
+  --on-surface: #191c20;
+  --on-surface-variant: #44474e;
+  --outline-variant: #c4c6d0;
+}

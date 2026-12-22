@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Presentation</title>
+
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/images.css">
+<link rel="stylesheet" href="css/print.css" media="print">
+</head>
+
+<body>
+<!-- Required: top progress bar and slide counter -->
+<div id="bar" class="bar"><i></i></div>
+<div id="cnt"></div>
+
+<!-- ============ HOW IT WORKS ============
+     One <section class="s"> = one slide. Copy, paste, edit.
+     Delete the slides you don't need. See README.md for everything. -->
+
+
+<!-- 1. Title slide -->
+<section class="s">
+    <h1>My Presentation</h1>
+    <p>A subtitle, or your name</p>
+    <p class="mono">
+        <span class="pr">$</span>
+        <span class="t auto" style="--n:19">echo "Hello, world"</span>
+    </p>
+    <img class="art small" src="assets/images/placeholder.svg" alt=""
+         data-x="9/11" data-y="5/7" data-size="50" data-auto data-anim="zoom">
+</section>
+
+
+<!-- 2. Click steps: each data-i is one click -->
+<section class="s">
+    <h2>Reveal things one click at a time</h2>
+    <ul class="l">
+        <li data-i="1">Appears on click 1</li>
+        <li data-i="2">Appears on click 2</li>
+        <li data-i="3">Appears on click 3</li>
+    </ul>
+    <p class="m" data-i="4">Elements with the same number appear together.</p>
+</section>
+
+
+<!-- 3. Cards in columns -->
+<section class="s">
+    <h2>Cards and columns</h2>
+    <div class="cols w">
+        <div class="card" data-i="1">
+            <h3>Card one</h3>
+            <p>Short supporting text.</p>
+        </div>
+        <div class="card" data-i="2">
+            <h3>Card two</h3>
+            <p>Add as many cards as you like.</p>
+        </div>
+        <div class="card" data-i="3">
+            <h3>Card three</h3>
+            <p>They share the row equally.</p>
+        </div>
+    </div>
+</section>
+
+
+<!-- 4. Equation / highlighted pills -->
+<section class="s">
+    <h2>Build an idea from parts</h2>
+    <div class="eq">
+        <span class="big" data-i="1">Part A</span>
+        <span data-i="2">+</span>
+        <span class="big" data-i="2">Part B</span>
+        <span data-i="3">+</span>
+        <span class="big" data-i="3">Part C</span>
+    </div>
+    <h2 data-i="4">= the whole thing</h2>
+</section>
+
+
+<!-- 5. Terminal typing and wavy progress bars -->
+<section class="s">
+    <h2>Terminal and progress bars</h2>
+    <div class="term mono">
+        <p data-i="1">
+            <span class="pr">$</span>
+            <span class="t" style="--n:19">git clone my-slides</span>
+        </p>
+        <p data-i="2">
+            <span class="pr">$</span>
+            <span class="t" style="--n:21">python -m http.server</span>
+        </p>
+    </div>
+    <div data-i="3">
+        <p class="m">Fills to 100%</p>
+        <div class="bar"><i></i></div>
+        <p class="m">Fills to 60%</p>
+        <div class="bar" style="--v:60%"><i></i></div>
+    </div>
+</section>
+
+
+<!-- 6. Free image placement -->
+<section class="s">
+    <h2>Place images anywhere</h2>
+    <p>Position them on an invisible grid with data-x, data-y and data-size.</p>
+    <p class="m"><code>data-x="3/4" data-y="1/2"</code> means column 3 of 4, row 1 of 2.</p>
+
+    <img class="art" src="assets/images/placeholder.svg" alt=""
+         data-i="1" data-x="3/4" data-y="1/2" data-size="30" data-anim="zoom">
+    <img class="art" src="assets/images/placeholder.svg" alt=""
+         data-i="2" data-x="4/4" data-y="2/2" data-size="30" data-anim="zoom"
+         style="rotate: 12deg">
+</section>
+
+
+<!-- 7. Animation styles -->
+<section class="s">
+    <h2>Animation styles</h2>
+    <div class="cols w">
+        <div class="card" data-i="1" data-anim="fade"><h3>fade</h3><p>Just fades in</p></div>
+        <div class="card" data-i="2" data-anim="left"><h3>left</h3><p>Slides from the left</p></div>
+        <div class="card" data-i="3" data-anim="right"><h3>right</h3><p>Slides from the right</p></div>
+        <div class="card" data-i="4" data-anim="zoom"><h3>zoom</h3><p>Scales up</p></div>
+    </div>
+    <p class="m" data-i="1" data-out="5">This line disappears on click 5 (data-out).</p>
+</section>
+
+
+<!-- 8. Nested lists and chips -->
+<section class="s">
+    <h2>Lists, nesting and chips</h2>
+    <div class="cols w">
+        <div class="card" data-i="1">
+            <h3>Nested list</h3>
+            <ul>
+                <li>Parent
+                    <ul>
+                        <li>Child</li>
+                        <li>Another child</li>
+                    </ul>
+                </li>
+                <li>Another parent</li>
+            </ul>
+        </div>
+        <div class="card" data-i="2">
+            <h3>Chips</h3>
+            <span class="chip">HTML</span>
+            <span class="chip">CSS</span>
+            <span class="chip">JavaScript</span>
+        </div>
+    </div>
+</section>
+
+
+<!-- 9. Closing -->
+<section class="s">
+    <h1>Questions?</h1>
+    <p>Press <span class="chip">t</span> for light/dark, <span class="chip">f</span> for fullscreen.</p>
+</section>
+
+
+<script src="js/placement.js"></script>
+<script src="js/deck.js"></script>
+<script src="js/wave.js"></script>
+</body>
+</html>

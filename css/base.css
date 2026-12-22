@@ -1,0 +1,45 @@
+/* ============================================================
+   BASE: reset, slide layout, typography
+   ============================================================ */
+* { box-sizing: border-box; margin: 0; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background: var(--surface);
+  color: var(--on-surface);
+  font: 400 clamp(16px, 1.9vw, 28px) / 1.45 Roboto, "Noto Sans", system-ui, sans-serif;
+}
+
+/* Every <section class="s"> is one slide. Only .active is visible. */
+.s {
+  position: absolute;
+  isolation: isolate;
+  inset: 0;
+  padding: 8vh 7vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2.2vh;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .35s;
+}
+.s.active { opacity: 1; visibility: visible; }
+
+/* Keep text in the left 60% so images have room.
+   Add class "w" to a block (e.g. .cols) to let it use the full width. */
+.s > *:not(.w) { max-width: 60vw; }
+
+h1 { font-size: clamp(48px, 9vw, 140px); font-weight: 400; line-height: 1.05; letter-spacing: -.02em; }
+h2 { font-size: clamp(30px, 4.4vw, 68px); font-weight: 400; line-height: 1.1; }
+h3 { font-size: 1.2em; font-weight: 500; color: var(--primary); margin-bottom: .3em; }
+p, li { color: var(--on-surface-variant); }
+
+.m    { font-size: .8em; }  /* small text */
+.mono { font-family: ui-monospace, "JetBrains Mono", "Noto Sans Mono", monospace; }
+
+/* Slide progress bar (top) and slide counter (bottom) */
+#bar { position: fixed; top: 2.5vh; left: 7vw; right: 7vw; margin: 0; z-index: 10; }
+#bar i { transition: --p .4s cubic-bezier(.2, 0, 0, 1); }
+#cnt { position: fixed; left: 7vw; bottom: 3vh; font-size: .6em; color: var(--on-surface-variant); }

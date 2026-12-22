@@ -1,0 +1,55 @@
+/* ============================================================
+   IMAGES
+   Put <img class="art"> directly inside a <section class="s">.
+
+   Quick presets (anchored to the slide edge):
+     class="art"         bottom-right, 82vh tall
+     class="art left"    bottom-left
+     class="art small"   55vh tall
+     class="art big"     95vh tall
+     class="art bg"      full-bleed dimmed background
+
+   Free placement on an invisible grid (see README):
+     data-x="3/4" data-y="1/2" data-size="40"
+       x: column 3 of 4, y: row 1 of 2, size: 40% of slide height
+     Percentages work too: data-x="75%"
+   Extras: class="behind" puts the image behind the text.
+           style="rotate: 20deg; z-index: 5" for rotation and stacking.
+   ============================================================ */
+.s > .art {
+  position: absolute;
+  right: 3vw;
+  bottom: 0;
+  height: 82vh;
+  width: auto;
+  max-width: 36vw;
+  object-fit: contain;
+  object-position: bottom right;
+  pointer-events: none;
+}
+.s > .art.left  { right: auto; left: 3vw; object-position: bottom left; }
+.s > .art.small { height: 55vh; }
+.s > .art.big   { height: 95vh; max-width: 45vw; }
+.s > .art.bg {
+  inset: 0;
+  right: auto;
+  height: 100%;
+  width: 100%;
+  max-width: none;
+  object-fit: cover;
+  filter: brightness(.35);
+  z-index: -1;
+}
+
+/* Grid placement (--x, --y, --h are set by js/placement.js) */
+.s > .art[data-x][data-y] {
+  left: calc(var(--x) * 100%);
+  top: calc(var(--y) * 100%);
+  right: auto;
+  bottom: auto;
+  translate: -50% -50%;
+  max-width: 90vw;
+  object-position: center;
+}
+.s > .art[data-size] { height: calc(var(--h) * 1vh); }
+.s > .art.behind { z-index: -1; }

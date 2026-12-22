@@ -1,0 +1,23 @@
+/* ============================================================
+   PRINT / PDF EXPORT: Ctrl+P (Cmd+P) > Save as PDF
+   Enable "Background graphics". One slide per page, all steps shown.
+   ============================================================ */
+@page { size: landscape; margin: 0; }
+
+* { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+html, body { height: auto; overflow: visible; }
+
+.s {
+  position: relative;
+  height: 100vh;
+  opacity: 1;
+  visibility: visible;
+  break-after: page;
+  overflow: hidden;
+}
+[data-i], [data-auto] { opacity: 1 !important; transform: none !important; }
+[data-out] { opacity: 1 !important; }
+.t { width: calc(var(--n) * 1ch) !important; animation: none !important; }
+.bar i { --p: var(--v, 100%) !important; }
+#bar, #cnt { display: none; }

@@ -1,0 +1,37 @@
+/* ============================================================
+   ANIMATIONS (all driven by data-* attributes, no JS to write)
+
+   data-i="2"     appears on the 2nd click
+   data-out="4"   disappears on the 4th click
+   data-auto      appears as soon as the slide opens
+   data-anim="fade|left|right|zoom"   entrance style (default: slides up)
+   style="--delay:.3s; --dur:1s"      delay and duration
+
+   They combine: data-i="1" data-out="3" data-anim="zoom"
+   Typewriter: <span class="t" style="--n:12">hello world!</span>
+               --n = number of characters
+   ============================================================ */
+[data-out] { transition: opacity var(--dur, .4s) ease; }
+
+[data-i], [data-auto] {
+  opacity: 0;
+  transform: translateY(1.2vh);
+  transition: opacity var(--dur, .4s) ease var(--delay, 0s),
+              transform var(--dur, .4s) ease var(--delay, 0s);
+}
+[data-anim=fade]  { transform: none; }
+[data-anim=left]  { transform: translateX(-4vw); }
+[data-anim=right] { transform: translateX(4vw); }
+[data-anim=zoom]  { transform: scale(.92); }
+
+[data-i].on, .active [data-auto] { opacity: 1; transform: none; }
+[data-out].off { opacity: 0; transform: none; }
+
+/* Typewriter */
+.t { display: inline-block; width: 0; overflow: hidden; white-space: nowrap; vertical-align: bottom; }
+.active .t.auto, .on .t { animation: type 1.6s steps(var(--n)) forwards; }
+@keyframes type { to { width: calc(var(--n) * 1ch); } }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation-duration: .01s !important; }
+}
