@@ -1,13 +1,9 @@
-/* Slide engine: navigation, click steps, progress bar, URL hash.
-   Keys:  → ↓ Space PageDown Enter = next    ← ↑ PageUp Backspace = previous
-          Home / End = first / last slide    f = fullscreen    t = dark / light
-   Mouse/touch: click the right 70% of the screen = next, left 30% = previous. */
 const S = [...document.querySelectorAll('.s')],
       bar = document.getElementById('bar'),
       cnt = document.getElementById('cnt');
 
-let n = Math.min(Math.max((parseInt(location.hash.slice(1)) || 1) - 1, 0), S.length - 1), // slide
-    k = 0;                                                                                   // click step
+let n = Math.min(Math.max((parseInt(location.hash.slice(1)) || 1) - 1, 0), S.length - 1),
+    k = 0;                                                                                 
 
 const q = sel => [...S[n].querySelectorAll(sel)];
 const max = () => Math.max(0, ...q('[data-i],[data-out]').flatMap(e => [+e.dataset.i || 0, +e.dataset.out || 0]));
@@ -39,7 +35,7 @@ document.addEventListener('keydown', e => {
 
 document.addEventListener('click', e => e.clientX > innerWidth * .3 ? next() : prev());
 
-// A missing image is removed instead of showing a broken icon
+
 document.querySelectorAll('img.art').forEach(i =>
   i.addEventListener('error', () => { console.warn('Image not found:', i.getAttribute('src')); i.remove(); }));
 
