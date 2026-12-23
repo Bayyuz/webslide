@@ -1,4 +1,4 @@
-# WebSlide
+# Slide Template
 
 A tiny, dependency-free slide deck made of plain HTML, CSS and JavaScript.
 Write slides in HTML, present in any browser, export to PDF. No build step, no framework, no install.
@@ -75,18 +75,25 @@ Put `<img class="art">` directly inside a slide.
 
 **Presets:** `art` (bottom right), `art left`, `art small`, `art big`, `art bg` (dimmed full-slide background).
 
-**Free placement:**
+**Free placement (images, text, cards, anything):**
 
 ```html
 <img class="art" src="assets/images/photo.png" alt=""
-     data-x="3/4" data-y="1/2" data-size="40" data-anim="zoom">
+     data-x="3/4" data-y="2/5" data-size="40" data-anim="zoom">
+
+<p data-x="7%" data-y="30%" data-w="45">Placed text</p>
 ```
 
-- `data-x="3/4"`: centre of column 3 on a 4-column grid (`"75%"` also works)
-- `data-y="1/2"`: centre of row 1 on a 2-row grid
+Think of the slide as a grid. The element's **top-left corner** lands on the **top-left corner** of the cell you pick.
+
+- `data-x="3/4"`: left edge of column 3 on a 4-column grid (`"75%"` also works, `"1/4"` is the far left)
+- `data-y="2/5"`: top edge of row 2 on a 5-row grid
 - `data-size="40"`: image height as a percentage of the slide height
-- `class="art behind"` puts it behind the text
+- `data-w="30"`: width as a percentage of the slide width (handy for text and cards)
+- `class="art behind"` puts an image behind the text
 - `style="rotate: 20deg; z-index: 5"` rotates or stacks it
+
+Placed elements leave the normal flow, so they don't push other content around. Remember that the slide's padding is ignored: `data-x="1/12"` is the very edge of the slide, so use `"7%"` to match the default margin.
 
 A missing image is removed automatically instead of showing a broken icon.
 
