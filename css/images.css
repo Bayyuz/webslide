@@ -9,9 +9,10 @@
      class="art big"     95vh tall
      class="art bg"      full-bleed dimmed background
 
-   Free placement on an invisible grid (see README):
+   Free placement on an invisible grid (works for text too, see README):
      data-x="3/4" data-y="1/2" data-size="40"
-       x: column 3 of 4, y: row 1 of 2, size: 40% of slide height
+       The image's top-left corner sits on the top-left corner of
+       column 3 of 4, row 1 of 2. Size = 40% of the slide height.
      Percentages work too: data-x="75%"
    Extras: class="behind" puts the image behind the text.
            style="rotate: 20deg; z-index: 5" for rotation and stacking.
@@ -41,15 +42,18 @@
   z-index: -1;
 }
 
-/* Grid placement (--x, --y, --h are set by js/placement.js) */
-.s > .art[data-x][data-y] {
+/* Grid placement for ANY element: images, text, cards...
+   (--x, --y, --h, --w are set by js/placement.js)
+   The element's top-left corner goes on the cell's top-left corner. */
+.s > [data-x][data-y] {
+  position: absolute;
   left: calc(var(--x) * 100%);
   top: calc(var(--y) * 100%);
   right: auto;
   bottom: auto;
-  translate: -50% -50%;
   max-width: 90vw;
-  object-position: center;
 }
+.s > .art[data-x][data-y] { object-position: top left; }
+.s > [data-w]    { width: calc(var(--w) * 1vw); }
 .s > .art[data-size] { height: calc(var(--h) * 1vh); }
-.s > .art.behind { z-index: -1; }
+.s > .behind { z-index: -1; }

@@ -32,7 +32,7 @@
         <span class="t auto" style="--n:19">echo "Hello, world"</span>
     </p>
     <img class="art small" src="assets/images/placeholder.svg" alt=""
-         data-x="9/11" data-y="5/7" data-size="50" data-auto data-anim="zoom">
+         data-x="8/12" data-y="3/8" data-size="50" data-auto data-anim="zoom">
 </section>
 
 
@@ -108,17 +108,40 @@
 <section class="s">
     <h2>Place images anywhere</h2>
     <p>Position them on an invisible grid with data-x, data-y and data-size.</p>
-    <p class="m"><code>data-x="3/4" data-y="1/2"</code> means column 3 of 4, row 1 of 2.</p>
+    <p class="m"><code>data-x="4/5" data-y="2/5"</code> puts the image's top-left corner on the top-left corner of column 4 of 5, row 2 of 5.</p>
 
     <img class="art" src="assets/images/placeholder.svg" alt=""
-         data-i="1" data-x="3/4" data-y="1/2" data-size="30" data-anim="zoom">
+         data-i="1" data-x="4/5" data-y="2/5" data-size="30" data-anim="zoom">
     <img class="art" src="assets/images/placeholder.svg" alt=""
-         data-i="2" data-x="4/4" data-y="2/2" data-size="30" data-anim="zoom"
+         data-i="2" data-x="5/5" data-y="4/5" data-size="30" data-anim="zoom"
          style="rotate: 12deg">
 </section>
 
 
-<!-- 7. Animation styles -->
+<!-- 7. Free text placement -->
+<section class="s">
+    <h2 data-x="7%" data-y="10%">Text can be placed too</h2>
+    <p data-x="7%" data-y="26%" data-w="50">
+        Any element with data-x and data-y is placed by its top-left corner.
+        Use data-w to set its width (% of the slide width).
+    </p>
+
+    <div class="card" data-i="1" data-x="7%" data-y="55%" data-w="22">
+        <h3>x = 7%</h3>
+        <p>Plain percentage</p>
+    </div>
+    <div class="card" data-i="2" data-x="5/12" data-y="55%" data-w="22">
+        <h3>x = 5/12</h3>
+        <p>Column 5 of 12</p>
+    </div>
+    <div class="card" data-i="3" data-x="9/12" data-y="55%" data-w="22">
+        <h3>x = 9/12</h3>
+        <p>Column 9 of 12</p>
+    </div>
+</section>
+
+
+<!-- 8. Animation styles -->
 <section class="s">
     <h2>Animation styles</h2>
     <div class="cols w">
@@ -131,7 +154,7 @@
 </section>
 
 
-<!-- 8. Nested lists and chips -->
+<!-- 9. Nested lists and chips -->
 <section class="s">
     <h2>Lists, nesting and chips</h2>
     <div class="cols w">
@@ -157,7 +180,7 @@
 </section>
 
 
-<!-- 9. Closing -->
+<!-- 10. Closing -->
 <section class="s">
     <h1>Questions?</h1>
     <p>Press <span class="chip">t</span> for light/dark, <span class="chip">f</span> for fullscreen.</p>
